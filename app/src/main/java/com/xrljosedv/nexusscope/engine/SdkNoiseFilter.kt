@@ -1,0 +1,105 @@
+package com.xrljosedv.nexusscope.engine
+
+object SdkNoiseFilter {
+
+    private val THIRD_PARTY_CLASS_PREFIXES = listOf(
+        "Landroidx/", "Landroid/", "Ljava/", "Ljavax/", "Lkotlin/", "Lkotlinx/", "Ldalvik/",
+        "Lcom/google/android/gms/", "Lcom/google/android/material/", "Lcom/google/android/play/",
+        "Lcom/google/android/exoplayer", "Lcom/google/firebase/", "Lcom/google/gson/",
+        "Lcom/google/common/", "Lcom/google/protobuf/", "Lcom/google/crypto/",
+        "Lcom/vungle/", "Lcom/applovin/", "Lcom/unity3d/", "Lcom/facebook/ads/",
+        "Lcom/ironsource/", "Lcom/bytedance/", "Lcom/mbridge/", "Lcom/chartboost/",
+        "Lcom/inmobi/", "Lcom/fyber/", "Lcom/adcolony/", "Lcom/tapjoy/", "Lcom/startapp/",
+        "Lcom/mopub/", "Lcom/pangle/", "Lcom/adjust/", "Lcom/appsflyer/", "Lcom/branch/",
+        "Lio/sentry/", "Lcom/datadog/", "Lcom/mixpanel/", "Lcom/amplitude/", "Lcom/onesignal/",
+        "Lorg/conscrypt/", "Lorg/bouncycastle/", "Lorg/apache/", "Lorg/json/", "Lorg/jsoup/",
+        "Lorg/chromium/", "Lokhttp3/internal/", "Lokio/", "Lretrofit2/"
+    )
+
+    private val THIRD_PARTY_SO_SUBSTRINGS = listOf(
+        "conscrypt", "boringssl", "libssl", "libcrypto", "cronet", "libflutter", "libunity",
+        "libil2cpp", "libc++", "libsqlite", "libwebp", "libpng", "libjpeg", "libvungle",
+        "libapplovin", "libads", "libcrashlytics", "libfirebase", "libandroidx", "libgraphics",
+        "libdatastore", "libbarhopper", "libmlkit", "libopencv", "libavcodec", "libavformat",
+        "libavutil", "libswscale", "libffmpeg", "libhermes", "libjsi", "libreactnative",
+        "libfbjni", "libfolly", "libyoga", "libglog", "libimagepipeline"
+    )
+
+    private val AD_OR_SDK_DOMAINS = listOf(
+        "vungle.com", "applovin.com", "applvn.com", "unity3d.com", "unityads",
+        "doubleclick.net", "googlesyndication.com", "googleadservices.com", "adservice.google",
+        "adtrafficquality.google", "google-analytics.com", "googletagmanager.com",
+        "app-measurement.com", "crashlytics.com", "crashlyticsreports", "firebaseinstallations",
+        "firebaselogging", "firebaseremoteconfig", "firebaseio.com", "googleapis.com",
+        "gstatic.com", "googleusercontent.com", "accounts.google.com", "play.google.com",
+        "facebook.com", "fbcdn.net", "facebook.net", "ironsrc.mobi", "ironsrc.com",
+        "supersonicads.com", "mbridge.com", "rayjump.com", "chartboost.com", "inmobi.com",
+        "adcolony.com", "fyber.com", "inner-active.mobi", "adjust.com", "appsflyer.com",
+        "branch.io", "sentry.io", "datadoghq.com", "mixpanel.com", "amplitude.com",
+        "onesignal.com", "pangle.io", "pangolin-sdk", "bytedance.com", "byteoversea.com",
+        "startappservice.com", "liftoff.io", "tapjoy.com", "mopub.com", "pubmatic.com",
+        "criteo.com", "taboola.com", "outbrain.com", "smaato.net", "openx.net",
+        "rubiconproject.com", "casalemedia.com", "adnxs.com", "amazon-adsystem.com",
+        "schemas.android.com", "www.w3.org", "apache.org", "github.com", "opensource.org",
+        "mozilla.org", "wikipedia.org", "example.com", "localhost", "127.0.0.1"
+    )
+
+    private val OID_RE = Regex("""^\d+(?:\.\d+){2,}$""")
+    private val NATIVE_CRYPTO_SYMBOL_RE = Regex(
+        """^(?:MLDSA|SLHDSA|MLKEM|EVP_|OPENSSL_|CRYPTO_|BORINGSSL|SSL_|X509_|ASN1_|PKCS|ECDSA_|RSA_|SHA256_|SHA512_|HMAC_|AES_|BN_|BIO_|PEM_|ERR_|sk_|lh_|d2i_|i2d_|Java_|JNI_|conscrypt|__cxa_|_ZN)""",
+        RegexOption.IGNORE_CASE
+    )
+    private val CRYPTO_CONST_NOISE_RE = Regex(
+        """^(?:TLS_|SSL_|ECDHE_|DHE_|AES_|RSA_|SHA\d+with|HmacSHA|PBEWith|OID\.|EKU_|X\.509|PKCS12|BKS|JKS|AndroidKeyStore|AndroidCAStore|SunJSSE|BC|Conscrypt)$""",
+        RegexOption.IGNORE_CASE
+    )
+
+    fun isThirdPartyClassDescriptor(desc: String): Boolean {
+        return THIRD_PARTY_CLASS_PREFIXES.any { desc.startsWith(it) }
+    }
+
+    fun isThirdPartyNativeLib(entryPath: String): Boolean {
+        val low = entryPath.lowercase()
+        if (low.endsWith("/libapp.so") || low == "libapp.so") return false
+        return THIRD_PARTY_SO_SUBSTRINGS.any { low.contains(it) }
+    }
+
+    fun isAdOrSdkHost(hostOrUrl: String): Boolean {
+        val low = hostOrUrl.lowercase().trim()
+        if (low.isBlank()) return true
+        return AD_OR_SDK_DOMAINS.any { low.contains(it) }
+    }
+
+    fun isOidOrNativeSymbolNoise(value: String): Boolean {
+        val v = value.trim()
+        if (v.isEmpty()) return true
+        if (OID_RE.matches(v)) return true
+        if (NATIVE_CRYPTO_SYMBOL_RE.containsMatchIn(v)) return true
+        if (CRYPTO_CONST_NOISE_RE.matches(v)) return true
+        if (v.contains("_verify_") || v.contains("_sign_") || v.contains("conscrypt", true) || v.contains("boringssl", true)) return true
+        return false
+    }
+
+    fun isValidAuthTokenCandidate(value: String): Boolean {
+        val v = value.trim()
+        if (v.length < 8 || v.length > 512) return false
+        if (isOidOrNativeSymbolNoise(v)) return false
+        if (PatternEngine.isFalsePositive(v)) return false
+        if (v.startsWith("http://", true) || v.startsWith("https://", true)) return false
+        if (v.startsWith("L") && v.endsWith(";") && v.contains('/')) return false
+        if (v.contains("android.") || v.contains("java.") || v.contains("javax.")) return false
+        if (v.count { it == ' ' } > 2) return false
+        return true
+    }
+
+    fun isValidPasswordCandidate(value: String): Boolean {
+        val v = value.trim()
+        if (v.length !in 1..96) return false
+        if (v.contains('\n') || v.contains('\r') || v.contains("://")) return false
+        if (isOidOrNativeSymbolNoise(v)) return false
+        if (v.startsWith("L") && v.endsWith(";") && v.contains('/')) return false
+        if (v.startsWith("android.") || v.startsWith("androidx.") || v.startsWith("java.") || v.startsWith("javax.") || v.startsWith("kotlin.") || v.startsWith("com.google.") || v.startsWith("com.android.")) return false
+        if (v.count { it == '/' } >= 2 || v.count { it == ' ' } >= 3) return false
+        return true
+    }
+}

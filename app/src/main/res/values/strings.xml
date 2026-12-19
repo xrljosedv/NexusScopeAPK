@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NexusScope Pro</string>
+    <string name="webs_app_name">Webs</string>
+    <string name="accessibility_service_desc">Detecta al instante el APK actual, captura textos, búsquedas, IDs y resultados en pantalla en tiempo real. Creado por José Elber.</string>
+</resources>

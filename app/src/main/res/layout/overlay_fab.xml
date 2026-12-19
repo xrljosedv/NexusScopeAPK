@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="68dp"
+    android:layout_height="68dp"
+    android:padding="4dp">
+
+    <View
+        android:id="@+id/vFabGlow"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_fab_glow" />
+
+    <FrameLayout
+        android:id="@+id/fabRoot"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_fab"
+        android:elevation="8dp"
+        android:padding="4dp">
+
+        <ImageView
+            android:id="@+id/ivFabIcon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_nexus_custom" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvFabBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:layout_gravity="top|end"
+        android:background="@drawable/bg_badge"
+        android:elevation="10dp"
+        android:gravity="center"
+        android:minWidth="22dp"
+        android:paddingHorizontal="5dp"
+        android:text="0"
+        android:textColor="#FFFFFF"
+        android:textSize="10sp"
+        android:textStyle="bold" />
+</FrameLayout>

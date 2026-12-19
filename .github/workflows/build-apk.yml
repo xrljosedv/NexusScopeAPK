@@ -1,0 +1,74 @@
+name: Build NexusScope APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download custom APK icon and wallpaper
+        run: |
+          python3 -m pip install --quiet pillow
+          curl -fsSL -A "Mozilla/5.0" "https://iili.io/oARTQS9.png" -o /tmp/nexus_icon_raw || true
+          curl -fsSL -A "Mozilla/5.0" "https://iili.io/oARTYGV.jpg" -o /tmp/nexus_bg_raw || true
+          python3 - << 'PY'
+          import os
+          from PIL import Image, ImageDraw
+
+          res = "app/src/main/res"
+          if os.path.exists("/tmp/nexus_icon_raw") and os.path.getsize("/tmp/nexus_icon_raw") > 100:
+              src = Image.open("/tmp/nexus_icon_raw").convert("RGBA")
+              side = min(src.width, src.height)
+              left = (src.width - side) // 2
+              top = (src.height - side) // 2
+              sq = src.crop((left, top, left + side, top + side)).resize((512, 512), Image.Resampling.LANCZOS)
+              sq.save(f"{res}/drawable-nodpi/ic_nexus_custom.png", "PNG")
+
+              fg = Image.new("RGBA", (432, 432), (0, 0, 0, 0))
+              safe = sq.resize((296, 296), Image.Resampling.LANCZOS)
+              fg.paste(safe, (68, 68), safe)
+              fg.save(f"{res}/drawable-nodpi/ic_launcher_foreground_img.png", "PNG")
+
+              for d, sz in [("mipmap-mdpi", 48), ("mipmap-hdpi", 72), ("mipmap-xhdpi", 96), ("mipmap-xxhdpi", 144), ("mipmap-xxxhdpi", 192)]:
+                  os.makedirs(f"{res}/{d}", exist_ok=True)
+                  resized = sq.resize((sz, sz), Image.Resampling.LANCZOS)
+                  resized.save(f"{res}/{d}/ic_launcher.png", "PNG")
+                  mask = Image.new("L", (sz, sz), 0)
+                  ImageDraw.Draw(mask).ellipse((0, 0, sz - 1, sz - 1), fill=255)
+                  rnd = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+                  rnd.paste(resized, (0, 0), mask)
+                  rnd.save(f"{res}/{d}/ic_launcher_round.png", "PNG")
+              print("Applied custom APK icon")
+
+          if os.path.exists("/tmp/nexus_bg_raw") and os.path.getsize("/tmp/nexus_bg_raw") > 100:
+              bg = Image.open("/tmp/nexus_bg_raw").convert("RGB")
+              bg.thumbnail((1440, 2560), Image.Resampling.LANCZOS)
+              bg.save(f"{res}/drawable-nodpi/bg_nexus_wallpaper.jpg", "JPEG", quality=90)
+              print("Applied custom background")
+          PY
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon
+
+      - name: Upload NexusScope APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexusScope-Pro-APK
+          path: app/build/outputs/apk/debug/app-debug.apk

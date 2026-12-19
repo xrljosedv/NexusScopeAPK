@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NexusScope" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ns_accent</item>
+        <item name="colorPrimaryVariant">#0B3A54</item>
+        <item name="colorOnPrimary">#041826</item>
+        <item name="colorSecondary">@color/ns_ok</item>
+        <item name="android:windowBackground">@color/ns_bg</item>
+        <item name="android:statusBarColor">@color/ns_bg</item>
+        <item name="android:navigationBarColor">@color/ns_bg</item>
+        <item name="android:textColorPrimary">@color/ns_text</item>
+        <item name="android:textColorSecondary">@color/ns_text_secondary</item>
+    </style>
+</resources>
