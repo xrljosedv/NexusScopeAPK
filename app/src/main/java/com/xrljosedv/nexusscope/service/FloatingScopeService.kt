@@ -57,6 +57,7 @@ import com.xrljosedv.nexusscope.engine.LocalProxyServer
 import com.xrljosedv.nexusscope.engine.AppExternalOsintEngine
 import com.xrljosedv.nexusscope.engine.DeepMediaEngine
 import com.xrljosedv.nexusscope.engine.RealContentResolver
+import com.xrljosedv.nexusscope.engine.SdkNoiseFilter
 import com.xrljosedv.nexusscope.engine.LiveSearchReplayer
 import com.xrljosedv.nexusscope.engine.MtlsKeystoreExtractor
 import com.xrljosedv.nexusscope.engine.PatternEngine
@@ -1679,17 +1680,7 @@ class FloatingScopeService : Service() {
         detailPlaygroundEntry = null
         btnDetailPlayground?.visibility = View.GONE
         btnDetailSecondary?.visibility = View.GONE
-        val webTargetUrl = item.shareUrl.ifBlank { item.finalUrl.ifBlank { item.urlOrEntryPath } }
-        if (webTargetUrl.startsWith("http://", true) || webTargetUrl.startsWith("https://", true)) {
-            btnDetailTertiary?.visibility = View.VISIBLE
-            btnDetailTertiary?.text = "Webs"
-            detailTertiaryAction = {
-                hidePanel()
-                startActivity(Intent(this, WebInspectorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(WebInspectorActivity.EXTRA_START_URL, webTargetUrl))
-            }
-        } else {
-            btnDetailTertiary?.visibility = View.GONE
-        }
+        btnDetailTertiary?.visibility = View.GONE
         btnDetailPrimary?.text = "Copiar"
         detailCopyPayload = copyValue
         tvDetailTitle?.text = title
@@ -1939,7 +1930,17 @@ class FloatingScopeService : Service() {
         resetDetailMediaViews()
         detailPlaygroundEntry = null
         btnDetailPlayground?.visibility = View.GONE
-        btnDetailTertiary?.visibility = View.GONE
+        val webTargetUrl = item.shareUrl.ifBlank { item.finalUrl.ifBlank { item.urlOrEntryPath } }
+        if (webTargetUrl.startsWith("http://", true) || webTargetUrl.startsWith("https://", true)) {
+            btnDetailTertiary?.visibility = View.VISIBLE
+            btnDetailTertiary?.text = "Webs"
+            detailTertiaryAction = {
+                hidePanel()
+                startActivity(Intent(this, WebInspectorActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra(WebInspectorActivity.EXTRA_START_URL, webTargetUrl))
+            }
+        } else {
+            btnDetailTertiary?.visibility = View.GONE
+        }
         btnDetailPrimary?.text = "Copiar"
         btnDetailSecondary?.visibility = View.VISIBLE
         btnDetailSecondary?.text = "Descargar"
