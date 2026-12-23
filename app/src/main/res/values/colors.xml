@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ns_bg">#080B18</color>
+    <color name="ns_scrim_main">#240A0E1F</color>
+    <color name="ns_scrim_panel">#420A0F20</color>
+    <color name="ns_text">#F9FBFF</color>
+    <color name="ns_text_secondary">#DCE7FA</color>
+    <color name="ns_muted">#A6B9D9</color>
+    <color name="ns_accent">#38BDF8</color>
+    <color name="ns_cyan">#67E8F9</color>
+    <color name="ns_pink">#FB7185</color>
+    <color name="ns_ok">#34D399</color>
+    <color name="ns_warn">#FCD34D</color>
+    <color name="ns_crit">#F43F5E</color>
+    <color name="ns_violet">#C084FC</color>
+    <color name="ns_orange">#FB923C</color>
+    <color name="ns_xmas_red">#E11D48</color>
+    <color name="ns_xmas_gold">#FBBF24</color>
+    <color name="ns_xmas_green">#10B981</color>
+</resources>

@@ -1,0 +1,12 @@
+-keepattributes *Annotation*
+-keep class com.xrljosedv.nexusscope.** { *; }
+-keep class com.nexusscope.** { *; }
+-keep class org.bouncycastle.** { *; }
+-keep class com.google.gson.** { *; }
+-keep class okhttp3.** { *; }
+-keep class org.jsoup.** { *; }
+-keep class kotlinx.serialization.** { *; }
+
+-keep class com.xrljosedv.nexusscope.patcher.** { *; }
+-dontwarn com.android.tools.smali.**
+-dontwarn com.android.apksig.**

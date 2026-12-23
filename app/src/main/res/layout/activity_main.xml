@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/ns_bg">
+
+    <ImageView
+        android:id="@+id/ivMainWallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_nexus_wallpaper" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/ns_scrim_main" />
+
+    <com.xrljosedv.nexusscope.ui.SnowfallOverlayView
+        android:id="@+id/snowMainOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/ivMainLogo"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_nexus_custom" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="❄ NEXUSSCOPE PRO v24"
+                    android:textColor="@color/ns_text"
+                    android:textSize="15.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="José Elber · 100% Real URLs + SSL SAN + Tokens + ESP"
+                    android:textColor="@color/ns_cyan"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnMainClearCache"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button_surface"
+                android:paddingHorizontal="8dp"
+                android:paddingVertical="6dp"
+                android:text="Caché"
+                android:textColor="@color/ns_warn"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnMainGuide"
+                android:layout_marginStart="4dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button_warn"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="6dp"
+                android:text="Guía"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnMainExportJson"
+                android:layout_marginStart="5dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button_surface"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="6dp"
+                android:text="JSON"
+                android:textColor="@color/ns_accent"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnMainExportMd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/bg_button_surface"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="6dp"
+                android:text="MD"
+                android:textColor="@color/ns_ok"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnMainExportHtml"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:background="@drawable/bg_button_surface"
+                android:paddingHorizontal="9dp"
+                android:paddingVertical="6dp"
+                android:text="HTML"
+                android:textColor="@color/ns_pink"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/cardDeviceBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="7dp"
+            android:background="@drawable/bg_card_neon"
+            android:orientation="vertical"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="7dp">
+
+            <TextView
+                android:id="@+id/tvDeviceSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:text="Detectando Android, marca, IP y batería..."
+                android:textColor="@color/ns_text"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDeviceSub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="IP Local: ... · IP Pública: ... · Bat: ...%"
+                android:textColor="@color/ns_ok"
+                android:textSize="9.5sp" />
+
+            <TextView
+                android:id="@+id/tvWifiProxyStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="monospace"
+                android:text="VPN MITM: Listo · HTTPS Desencriptados: 0"
+                android:textColor="@color/ns_warn"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="10dp">
+
+            <TextView
+                android:id="@+id/tvLiveCounters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:paddingBottom="7dp"
+                android:text="0 reqs · 0 live · 0 APIs · 0 hdrs · 0 tokens · 0 media"
+                android:textColor="@color/ns_accent"
+                android:textSize="10.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnToggleFloating"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_button_primary"
+                android:elevation="6dp"
+                android:gravity="center"
+                android:text="ACTIVAR MENU FLOTANTE + VPN MITM EN VIVO"
+                android:textColor="#FFFFFF"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnInstallCaCert"
+                    android:layout_width="0dp"
+                    android:layout_height="39dp"
+                    android:layout_weight="1.35"
+                    android:background="@drawable/bg_button_warn"
+                    android:gravity="center"
+                    android:text="INSTALAR CERT CA (HTTPS)"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnOpenMailScope"
+                    android:layout_width="0dp"
+                    android:layout_height="39dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="0.95"
+                    android:background="@drawable/bg_button_mail"
+                    android:gravity="center"
+                    android:text="WEBS"
+                    android:textColor="#041926"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnOpenTrafficAnalyzer"
+                    android:layout_width="0dp"
+                    android:layout_height="39dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1.15"
+                    android:background="@drawable/bg_button_primary"
+                    android:gravity="center"
+                    android:text="MONITOR RED"
+                    android:textColor="#FFFFFF"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbVpnMitm"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ns_ok"
+                    android:checked="true"
+                    android:text="VPN + MITM HTTPS"
+                    android:textColor="@color/ns_text"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/cbAutoScan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ns_accent"
+                    android:checked="true"
+                    android:text="Auto-extraer APKs"
+                    android:textColor="@color/ns_text"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <CheckBox
+                    android:id="@+id/cbLiveProbe"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ns_warn"
+                    android:checked="true"
+                    android:text="Probar APIs vivo"
+                    android:textColor="@color/ns_text"
+                    android:textSize="11sp" />
+
+                <CheckBox
+                    android:id="@+id/cbOnlyUserApps"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/ns_violet"
+                    android:checked="true"
+                    android:text="Solo APKs usuario"
+                    android:textColor="@color/ns_text"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_card"
+            android:orientation="horizontal"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/btnPermOverlay"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_surface"
+                android:gravity="center"
+                android:padding="7dp"
+                android:text="Flotante: ?"
+                android:textColor="@color/ns_text"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPermUsage"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_surface"
+                android:gravity="center"
+                android:padding="7dp"
+                android:text="Detector: ?"
+                android:textColor="@color/ns_text"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPermScreen"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_surface"
+                android:gravity="center"
+                android:padding="7dp"
+                android:text="Pantalla: ?"
+                android:textColor="@color/ns_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnPinningGuide"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="0.8"
+                android:background="@drawable/bg_button_surface"
+                android:gravity="center"
+                android:padding="7dp"
+                android:text="SSL"
+                android:textColor="@color/ns_pink"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llSavedSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvSavedHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingBottom="4dp"
+                android:text="APKS GUARDADOS (DATOS EXTRAIDOS)"
+                android:textColor="@color/ns_cyan"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSavedApks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/etSearchApps"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_input"
+                android:hint="Buscar APK (ej. Sticker.ly)..."
+                android:paddingHorizontal="12dp"
+                android:singleLine="true"
+                android:textColor="@color/ns_text"
+                android:textColorHint="@color/ns_muted"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnPickApk"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_button_surface"
+                android:gravity="center"
+                android:paddingHorizontal="11dp"
+                android:text="Abrir .APK"
+                android:textColor="@color/ns_warn"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvInstalledApps"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+</FrameLayout>
